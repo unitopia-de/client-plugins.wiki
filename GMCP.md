@@ -1,0 +1,115 @@
+# GMCP-Schnittstelle von UNItopia
+
+GMCP ist ein Protokoll, mit dem MUD-Clients via Telnet mit dem MUD selbst Nachrichten austauschen können.
+Welche Meldungen dies sind, unterscheidet sich dabei von MUD zu MUD, weswegen dazu meist auch spezielle
+Plugins/Skripte benötigt werden.
+
+Dies hier sind die GMCP-Meldungen, die UNItopia versteht bzw. versendet:
+
+## Modul Core
+
+### Meldungen vom MUD an den Client
+
+#### Core.Hello
+Wird beim Login (nachdem das GMCP-Protokoll ausgehandelt wurde) gesendet.
+Dabei wird ein Objekt mit folgenden Eigenschaften gesendet:
+
+<dl>
+<dt>name</dt><dd>Der Name des MUDs</dd>
+</dl>
+
+Beispiel:
+```
+Core.Hello { "name": "UNItopia" }
+```
+
+#### Core.Ping
+Dies ist eine Antwort auf das vom Client gesendete Ping.
+
+Beispiel:
+```
+Core.Ping
+```
+
+### Meldungen vom Client an das MUD
+
+#### Core.Hello
+Dies ist normalerweise die erste Meldung des Clients.
+Es liefert ein Objekt mit folgenden Einträgen:
+
+<dl>
+<dt>client</dt><dd>Der Name des Clients</dd>
+<dt>version</dt><dd>Die Version des Clients</dd>
+</dl>
+
+Beispiel:
+```
+Core.Hello { "client": "UNItopia WebMUD", "version": "2.0" }
+```
+
+#### Core.Supports.Set
+Damit registriert der Client die GMCP-Modul, der er unterstützt.
+Das MUD wird dann nur Meldungen aus diesem Modul senden (neben Core).
+Übergeben wird eine Liste der Package-Namen zusammen mit einer Versionsnummer (beginnend bei 1).
+
+Beispiel:
+```
+Core.Supports.Set [ "Char 1", "Sound 1" ]
+```
+
+#### Core.Supports.Add
+Fügt GMCP-Module zu der Liste der vom Client unterstützten Module hinzu.
+Der Parameter entsprecht dem von Core.Supports.Set.
+
+Beispiel:
+```
+Core.Supports.Add [ "Room 1" ]
+```
+
+#### Core.Supports.Remove
+Entfernt GMCP-Module aus der Liste der vom Client unterstützten Module hinzu.
+Übergeben wird eine Liste der Package-Namen (ohne Version).
+
+Beispiel:
+```
+Core.Supports.Remove [ "Room" ]
+```
+
+#### Core.Ping
+Motiviert den Server einen Ping zurückzusenden.
+
+Beispiel:
+```
+Core.Ping
+```
+
+## Modul Sound
+
+### Meldungen vom MUD an den Client
+
+#### Sound.Url
+Wird einmal beim registrieren des Sound-Moduls gesendet und liefert die Basis-URL für die Sound-Dateien.
+Es liefert ein Objekt mit folgenden Einträgen:
+
+<dl>
+<dt>url</dt><dd>Die Basis-URL für Sound-Dateien</dd>
+</dl>
+
+Beispiel:
+```
+Sound.Url { "url": "http://www.unitopia.de/sound" }
+```
+
+#### Sound.Event
+Informiert über den passenden Sound zu einem gerade stattfindendes Ereignis.
+Der Client sollte diese Datei abspielen. Übergeben wird ein Objekt mit folgenden Eigenschaften:
+Es liefert ein Objekt mit folgenden Einträgen:
+
+<dl>
+<dt>file</dt><dd>Abzuspielende Datei, der Dateiname ist relativ zur Url von Sound.Url</dd>
+</dl>
+
+Beispiel:
+```
+Sound.Event { "file": "Basis/tuer_anklopfen.wav" }
+```
