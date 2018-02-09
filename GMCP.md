@@ -88,7 +88,7 @@ Core.Ping
 ### Meldungen vom MUD an den Client
 
 #### Sound.Url
-Wird einmal beim registrieren des Sound-Moduls gesendet und liefert die Basis-URL für die Sound-Dateien.
+Wird einmal beim Registrieren des Sound-Moduls gesendet und liefert die Basis-URL für die Sound-Dateien.
 Es liefert ein Objekt mit folgenden Einträgen:
 
 <dl>
