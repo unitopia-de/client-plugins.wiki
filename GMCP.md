@@ -48,8 +48,8 @@ Core.Hello { "client": "UNItopia WebMUD", "version": "2.0" }
 ```
 
 #### Core.Supports.Set
-Damit registriert der Client die GMCP-Modul, der er unterstützt.
-Das MUD wird dann nur Meldungen aus diesem Modul senden (neben Core).
+Damit registriert der Client die GMCP-Module, der er unterstützt.
+Das MUD wird dann nur Meldungen aus diesen Modulen senden (neben Core).
 Übergeben wird eine Liste der Package-Namen zusammen mit einer Versionsnummer (beginnend bei 1).
 
 Beispiel:
