@@ -96,6 +96,11 @@ Wird bei jeder Bewegung des Spielers gesendet und liefert Infos zum neuen Raum a
 <dt>exits</dt><dd>Eine Liste (Array) der Ausgänge</dd>
 </dl>
 
+Beispiel:
+```
+Room.Info {"name": "Kathedrale", "domain": "Vaniorh", "exits": ["westen"]}
+```
+
 ## Modul Sound
 
 ### Meldungen vom MUD an den Client
