@@ -83,6 +83,19 @@ Beispiel:
 Core.Ping
 ```
 
+## Modul Room
+
+### Meldungen vom MUD an den Client
+
+#### Room.Info
+Wird bei jeder Bewegung des Spielers gesendet und liefert Infos zum neuen Raum als Objekt mit folgenden Einträgen:
+
+<dl>
+<dt>name</dt><dd>Die Kurzbeschreibung des Raumes</dd>
+<dt>domain</dt><dd>Das Gebiet (Kontinent), in welchem sich der Spieler aufhält</dd>
+<dt>exits</dt><dd>Eine Liste (Array) der Ausgänge</dd>
+</dl>
+
 ## Modul Sound
 
 ### Meldungen vom MUD an den Client
