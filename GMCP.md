@@ -131,3 +131,43 @@ Beispiel:
 ```
 Sound.Event { "file": "Basis/tuer_anklopfen.wav" }
 ```
+
+## Modul Input
+
+### Meldungen vom MUD an den Client
+
+#### Input.CompleteText
+Dies ist eine Antwort auf eine `Input.Complete`-Meldung vom Client mit einem Ersatztext für die aktuelle Eingabe.
+Geliefert wird ein String.
+
+Beispiel:
+```
+Input.CompleteText "betrachte "
+```
+
+#### Input.CompleteChoices
+Dies ist eine Antwort auf eine `Input.Complete`-Meldung vom Client mit einer Reihe von Ergänzungsvorschlägen. Diese Antwort gibt es nur bei Göttern. Geliefert wird eine Liste von Strings. Die Vorschläge beziehen sich auf das letzte Wort in der angefragten Eingabezeile.
+
+Beispiel:
+```
+Input.CompleteChoices [ "d/", "doc/" ]
+```
+
+#### Input.CompleteNone
+Dies ist eine Antwort auf eine `Input.Complete`-Meldung vom Client, wenn es keine Ergänzungsvorschlage gibt.
+
+Beispiel:
+```
+Input.CompleteNone
+```
+
+### Meldungen vom Client an das MUD
+
+#### Input.Complete
+Damit fragt der Client Vorschläge für die Vervollständigung der aktuellen Eingabe an. Der Client sendet die aktuelle Eingabe bis zum Cursor.
+Das MUD antwortet dann entweder mit `Input.CompleteText`, `Input.CompleteChoices` oder `Input.CompleteNone`.
+
+Beispiel:
+```
+Input.Complete "betra"
+```
