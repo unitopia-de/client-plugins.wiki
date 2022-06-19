@@ -171,3 +171,41 @@ Beispiel:
 ```
 Input.Complete "betra"
 ```
+
+## Modul Numpad
+
+### Meldungen vom MUD an den Client
+
+#### Numpad.SendLevel
+Damit sendet das Mud einen gespeicherten Level des Numpads. prefix kann dabei "" oder "Shift" usw sein.
+
+Beispiel:
+```
+Numpad.SendLevel {"prefix":"","keys":{ "Numpad7":"nordwesten",...}}
+```
+
+
+### Meldungen vom Client an das MUD
+#### Numpad.Update
+Konfiguration im Client zur Speicherung im Player.
+
+Beispiel:
+```
+Numpad.Update {"prefix":"","key":"Numpad7","value":"nordwesten"}
+```
+
+#### Numpad.GetLevel
+Anforderung für ein einzelnes Numpad.SendLevel vom MUD.
+
+Beispiel:
+```
+Numpad.GetLevel{"prefix":""}
+```
+
+#### Numpad.GetAll
+Anforderung für alle verfügbare Level je ein Numpad.SendLevel vom MUD. Wird auch beim Initialisieren des Moduls Numpad gemacht.
+
+Beispiel:
+```
+Numpad.GetAll
+```
